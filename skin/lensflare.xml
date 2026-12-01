@@ -1,0 +1,393 @@
+<krpano devices="webgl">
+
+	
+	<plugin name="pp_light" devices="desktop.and.webgl"
+					url="calc:lensflare_settings.exposure == true ? '%SWFPATH%/plugins/pp_light.js' : null" 
+					enabled="true"
+					exposure="0.0"
+					lights="0.0"
+					shadows="0.0"
+					filterrange="60.0"
+					masking="1.0"
+					quality="7"
+					order=""
+					phase="1"
+					/>
+
+	
+	<lensflare_settings editor="false"
+											ath="0" atv="-30" sun="0.1" glare="0.1" r_ring="0.15"
+											exposure="true"
+											exposure_bias="-1.0"
+											desktop_scale="1.2"
+											mobile_scale="1.2"
+											outsun_direction="-50"
+											/>
+
+	<style name="lf_style" enabled="false"
+				 url="lensflare.png"
+				 ath="get:lensflare_settings.ath"
+				 atv="get:lensflare_settings.atv"
+				 renderer="webgl"
+				 blendmode="add"
+				 premultiplyalpha="false"
+				 />
+
+	<hotspot name="lf_0"  style="lf_style" crop="384|256|128|128" ratio="1.0"  transparent="0.30" pos="-0.15"/>                                          
+	<hotspot name="lf_1"  style="lf_style" crop="256|384|128|128" ratio="10.0" transparent="get:lensflare_settings.glare" pos="0.00" decalpha="true"/>   
+	<hotspot name="lf_2"  style="lf_style" crop="  0|  0|256|256" ratio="1.5"  transparent="get:lensflare_settings.sun"   pos="0.00" rotated="false"/>   
+	<hotspot name="lf_3"  style="lf_style" crop="384|256|128|128" ratio="0.8"  transparent="0.20" pos="0.08"/>                                           
+	<hotspot name="lf_4"  style="lf_style" crop="256|256|128|128" ratio="0.3"  transparent="0.10" pos="0.25"/>                                           
+	<hotspot name="lf_5"  style="lf_style" crop="384|256|128|128" ratio="0.6"  transparent="0.10" pos="0.27"/>                                           
+	<hotspot name="lf_6"  style="lf_style" crop="256|256|128|128" ratio="0.6"  transparent="0.10" pos="0.32"/>                                           
+	<hotspot name="lf_7"  style="lf_style" crop="512|256|128|128" ratio="0.6"  transparent="0.10" pos="0.41"/>                                           
+	<hotspot name="lf_8"  style="lf_style" crop="512|256|128|128" ratio="0.7"  transparent="0.10" pos="0.44"/>                                           
+	<hotspot name="lf_9"  style="lf_style" crop="256|256|128|128" ratio="0.7"  transparent="0.10" pos="0.47"/>                                           
+	<hotspot name="lf_10" style="lf_style" crop="256|256|128|128" ratio="0.6"  transparent="0.15" pos="0.57"/>                                           
+	<hotspot name="lf_11" style="lf_style" crop="256|256|128|128" ratio="0.7"  transparent="0.10" pos="0.59"/>                                           
+	<hotspot name="lf_12" style="lf_style" crop="256|256|128|128" ratio="0.2"  transparent="0.10" pos="0.61"/>                                           
+	<hotspot name="lf_13" style="lf_style" crop="384|256|128|128" ratio="0.2"  transparent="0.10" pos="0.65"/>                                           
+	<hotspot name="lf_14" style="lf_style" crop="512|256|128|128" ratio="1.0"  transparent="0.10" pos="0.68"/>                                           
+	<hotspot name="lf_15" style="lf_style" crop="384|256|128|128" ratio="0.8"  transparent="0.10" pos="0.94"/>                                           
+	<hotspot name="lf_16" style="lf_style" crop="256|256|128|128" ratio="0.9"  transparent="0.10" pos="0.98"/>                                           
+	<hotspot name="lf_17" style="lf_style" crop="256|256|128|128" ratio="0.5"  transparent="0.10" pos="1.10"/>                                           
+	<hotspot name="lf_18" style="lf_style" crop="256|256|128|128" ratio="1.4"  transparent="0.10" pos="1.17"/>                                           
+	<hotspot name="lf_19" style="lf_style" crop="256|256|128|128" ratio="0.5"  transparent="0.10" pos="1.30"/>                                           
+	<hotspot name="lf_20" style="lf_style" crop="512|  0|128|128" ratio="2.0"  transparent="0.50" pos="0.75" compressed="true" incalpha="true"/>         
+	<hotspot name="lf_21" style="lf_style" crop="256|  0|256|256" ratio="4.0"  transparent="get:lensflare_settings.r_ring" pos="0.80" compressed="true"/>
+	<hotspot name="lf_22" style="lf_style" crop="256|  0|256|256" ratio="-4.0" transparent="0.00" pos="0.80" compressed="true" decalpha="true" />        
+	<hotspot name="lf_23" style="lf_style" crop="512|128|128|128" ratio="1.5"  transparent="0.00" pos="0.86" compressed="true" incalpha="true" />        
+	<hotspot name="lf_24" style="lf_style" crop="  0|256|256|256" ratio="1.5"  transparent="0.00" pos="0.87" compressed="true"/>                         
+
+	
+	
+	<events name="calc_lensflare_size" keep="true" onresize="delayedcall(0.1, calc_lensflare_size);"/>
+	<action name="calc_lensflare_size" scope="local">
+		Math.min(minsun_direction, stagewidth, stageheight);
+		set(lf_scale, calc(minsun_direction/1000));
+		roundval(lf_scale,1);
+		for(set(i,0), i LT hotspot.count, inc(i),
+			if(hotspot[get(i)].style == 'lf_style',
+				txtadd(lf_itoe, 'lf_', get(i));
+				if(device.desktop,
+					set(hotspot[get(lf_itoe)].scale, calc( lf_scale * lensflare_settings.desktop_scale * hotspot[get(lf_itoe)].ratio ) );
+					,
+					set(hotspot[get(lf_itoe)].scale, calc( lf_scale * lensflare_settings.mobile_scale * hotspot[get(lf_itoe)].ratio ) );
+				);
+			);
+		);
+	</action>
+
+	
+	<events name="lensflare_active" keep="true" onviewchanged="lensflare_active"/>
+	<action name="lensflare_active" scope="local">
+	
+	set(quarter_area, calc(area.pixelwidth/4));
+	set(half_area,    calc(area.pixelwidth/2));
+	spheretoscreen(style[lf_style].ath, style[lf_style].atv, lf_x, lf_y, l);
+
+	
+	if(display.stereo == true,
+		if(quarter_area GE lf_x,
+			spheretoscreen(style[lf_style].ath, style[lf_style].atv, ax, ay, l);
+			spheretoscreen(view.hlookat, view.vlookat, bx, by, l);
+			set(sun_direction, left);
+			,
+			spheretoscreen(style[lf_style].ath, style[lf_style].atv, ax, ay, r);
+			spheretoscreen(view.hlookat, view.vlookat, bx, by, r);
+			set(sun_direction, right);
+		);
+		,
+		spheretoscreen(style[lf_style].ath, style[lf_style].atv, ax, ay);
+		spheretoscreen(view.hlookat, view.vlookat, bx, by)
+	);
+
+	
+	set(delta_x, calc( (bx - ax) * 2) );
+	set(delta_y, calc( (by - ay) * 2) );
+	set(delta_c, calc( delta_x * delta_x + delta_y * delta_y ) );
+	Math.sqrt(delta_c);
+
+	
+	for(set(i,0), i LT hotspot.count, inc(i),
+		if(hotspot[get(i)].style == 'lf_style',
+			txtadd(lf_itoe, 'lf_', get(i));
+			txtadd(cx_itoe, 'cx_', get(i));
+			txtadd(cy_itoe, 'cy_', get(i));
+			txtadd(ch_itoe, 'ch_', get(i));
+			txtadd(cv_itoe, 'cv_', get(i));
+			
+			set(cx_itoe, calc( ax + delta_x * hotspot[get(lf_itoe)].pos ) );
+			set(cy_itoe, calc( ay + delta_y * hotspot[get(lf_itoe)].pos ) );
+			screentosphere(cx_itoe, cy_itoe, ch_itoe, cv_itoe);
+			set(hotspot[get(lf_itoe)].ath, get(ch_itoe) );
+			set(hotspot[get(lf_itoe)].atv, get(cv_itoe) );
+			
+			set(arctg_alpha, calc( delta_y / delta_x ) );
+			Math.atan(radian_alpha, arctg_alpha);
+			set(angel_alpha, calc( 180/ Math.PI * radian_alpha) );
+			if(hotspot[get(lf_itoe)].rotated !== false,
+				if(delta_x LE 0,
+					set(hotspot[get(lf_itoe)].rotate, calc(angel_alpha - 180) );
+					,
+					set(hotspot[get(lf_itoe)].rotate, calc(angel_alpha + 0) );
+				);
+			);
+		);
+	);
+
+	
+	set(comp_r, calc(device.mobile ? 800 : 2000));                                
+	set(arctg_gamma, calc( delta_c / comp_r ) );
+	Math.atan(radian_gamma, arctg_gamma);
+	Math.cos(cos_gamma, radian_gamma);
+	for(set(i,0), i LT hotspot.count, inc(i),
+		txtadd(lf_itoe, 'lf_', get(i));
+		if(hotspot[get(lf_itoe)].compressed === true,
+			set(hotspot[get(lf_itoe)].width, calc( cos_gamma * hotspot[get(lf_itoe)].imagewidth ) );
+		);
+	);
+
+	
+	set(radian_3gamma, calc( radian_gamma * 3 ) );
+	Math.cos(cos_3gamma, radian_3gamma);
+	Math.sin(sin_gamma, radian_gamma);
+	for(set(i,0), i LT hotspot.count, inc(i),
+		if(hotspot[get(i)].style == 'lf_style',
+			txtadd(lf_itoe, 'lf_', get(i));
+			set(hotspot[get(lf_itoe)].alpha, get(hotspot[get(lf_itoe)].transparent) );
+			if(hotspot[get(lf_itoe)].decalpha === true,
+				set(hotspot[get(lf_itoe)].alpha, calc( cos_3gamma * hotspot[get(lf_itoe)].transparent) );
+			);
+			if(hotspot[get(lf_itoe)].incalpha === true,
+				set(hotspot[get(lf_itoe)].alpha, calc( sin_gamma * hotspot[get(lf_itoe)].transparent ) );
+			);
+		);
+	);
+
+	
+	getlooktodistance(angle_beta, style[lf_style].ath, style[lf_style].atv); 
+	clamp(angle_beta, 0, 45);                                                
+	set(angle_2beta, calc( angle_beta * 2 ));                                
+	set(angle_2beta_rad, calc( angle_2beta / 180 * Math.PI ));               
+	Math.cos(cos_angle_2beta, angle_2beta_rad);                              
+	if((lensflare_settings.exposure == true) AND (view.distortion LT 0.1),
+		set(plugin[pp_light].exposure, calc( cos_angle_2beta * (get(lensflare_settings.exposure_bias)) ));
+		,
+		set(plugin[pp_light].exposure, 0);
+	);
+
+	
+	set(outsun_direction, get:lensflare_settings.outsun_direction);
+	if((display.stereo) AND (sun_direction == left),
+		if((ax GT outsun_direction) AND (ax LT calc(area.pixelwidth/2 - outsun_direction)), set(vis_x, true); , set(vis_x, false); );
+		if((ay GT outsun_direction) AND (ay LT calc(area.pixelheight  - outsun_direction)), set(vis_y, true); , set(vis_y, false); );
+		,
+		if((ax GT outsun_direction) AND (ax LT calc(area.pixelwidth   - outsun_direction)), set(vis_x, true); , set(vis_x, false); );
+		if((ay GT outsun_direction) AND (ay LT calc(area.pixelheight  - outsun_direction)), set(vis_y, true); , set(vis_y, false); );
+	);
+	for(set(i,0), i LT hotspot.count, inc(i),
+		if(hotspot[get(i)].style == 'lf_style',
+			txtadd(lf_itoe, 'lf_', get(i));
+			if((vis_x == true) AND (vis_y == true) AND (view.distortion LT 0.1),
+				set(hotspot[get(lf_itoe)].visible, true);
+				,
+				set(hotspot[get(lf_itoe)].visible, false);
+			);
+		);
+	);
+
+	
+	if(display.stereo == true,
+		for(set(i,0), i LT hotspot.count, inc(i),
+			if((hotspot[get(i)].style == 'lf_style') AND (hotspot[get(i)].pos GT 0.5),
+				txtadd(lf_itoe, 'lf_', get(i));
+				txtadd(cx_itoe, 'lf_', get(i));
+				txtadd(cy_itoe, 'lf_', get(i));
+				spheretoscreen(hotspot[get(lf_itoe)].ath, hotspot[get(lf_itoe)].atv, cx_itoe, cy_itoe, l);
+				if(sun_direction == left,
+					if((cx_itoe GT half_area) OR (cx_itoe LT quarter_area), set(hotspot[get(lf_itoe)].visible, false); );
+				);
+				if(sun_direction == right,
+					if((cx_itoe GT quarter_area) OR (cx_itoe LT 0), set(hotspot[get(lf_itoe)].visible, false); );
+				);
+			);
+		);
+	);
+	</action>
+
+	
+
+	
+	<events name="lensflare_editor"
+		onxmlcomplete="
+		if(lensflare_settings.editor == true,
+			set(cursors.standard, crosshair);
+			set(layer[lensflare_settings_editor].visible, true);
+			if(autorotate.enabled == true, set(autorotate.enabled, false));
+		);"
+		onclick="
+		if(lensflare_settings.editor == true,
+			place_the_sun();
+		);"
+	/>
+	
+	<style name="lensflare_btn_style" type="container" align="top" width="36" height="24" bgalpha="0.5" />
+	<style name="lensflare_btn_txt_style" url="%SWFPATH%/plugins/textfield.swf"
+				 vcenter="true"
+				 backgroundcolor="0xFFFFFF"
+				 backgroundalpha="0.5"
+				 background="true"
+				 bgroundedge="2"
+				 css="font-family:Arial; font-size:14px; color:#000000; text-align:center;"
+				 />
+	<style name="lensflare_txt_style" enabled="false" url="%SWFPATH%/plugins/textfield.swf"
+				 align="lefttop" width="100%" padding="4 0"
+				 vcenter="true"
+				 backgroundalpha="0"
+				 background="true"
+				 bgroundedge="2"
+				 css="font-family:Arial; font-size:12px; color:#aaaaaa; text-align:center;"
+				 />
+	<style name="lensflare_message_style" enabled="false" url="%SWFPATH%/plugins/textfield.swf"
+				 align="top" width="40" height="24" padding="4 0"
+				 vcenter="false"
+				 backgroundcolor="0x000000"
+				 backgroundalpha="0.25"
+				 background="true"
+				 bgroundedge="2"
+				 css="font-family:Arial; font-size:12px; color:#00ff00; text-align:center;"
+				 />
+	<layer name="lensflare_settings_editor" type="container" visible="false" align="left" y="calc:295*-0.5" width="144" height="32" bgalpha="0.7" bgcapture="true" ondown="draglayer();">
+		<layer name="title" style="lensflare_btn_style|lensflare_btn_txt_style" enabled="false" width="100%" height="100%" html="Lensflare Editor" bgalpha="0" css="font-size:14px; color:#DDDDDD; text-align:center;"/>
+		<layer name="btn_container" type="container" align="top" y="32" width="100%" height="295" bgalpha="0.5" bgcapture="true" maskchildren="true" handcursor="false">
+	
+			<layer name="txt_sun"        style="lensflare_txt_style" html="Sun" />
+			<layer name="btn_alpha_sun+" style="lensflare_btn_style|lensflare_btn_txt_style" x="40"  y="24" width="24" html="+" onclick="alpha_sun+();"/>
+			<layer name="btn_alpha_sun-" style="lensflare_btn_style|lensflare_btn_txt_style" x="-40" y="24" width="24" html="-" onclick="alpha_sun-();"/>
+			<layer name="txt_alpha_sun"  style="lensflare_message_style" y="24" html="get:lensflare_settings.sun"/>
+	
+			<layer name="txt_glare"        style="lensflare_txt_style" y="50" html="Glare" />
+			<layer name="btn_alpha_glare+" style="lensflare_btn_style|lensflare_btn_txt_style" x="40"  y="74" width="24" html="+" onclick="alpha_glare+();"/>
+			<layer name="btn_alpha_glare-" style="lensflare_btn_style|lensflare_btn_txt_style" x="-40" y="74" width="24" html="-" onclick="alpha_glare-();"/>
+			<layer name="txt_alpha_glare"  style="lensflare_message_style" y="74" html="get:lensflare_settings.glare"/>
+	
+			<layer name="txt_r_ring"        style="lensflare_txt_style" y="100" html="Rainbow ring" />
+			<layer name="btn_alpha_r_ring+" style="lensflare_btn_style|lensflare_btn_txt_style" x="40"  y="124" width="24" html="+" onclick="alpha_r_ring+();"/>
+			<layer name="btn_alpha_r_ring-" style="lensflare_btn_style|lensflare_btn_txt_style" x="-40" y="124" width="24" html="-" onclick="alpha_r_ring-();"/>
+			<layer name="txt_alpha_r_ring"  style="lensflare_message_style" y="124" html="get:hotspot[lf_21].transparent"/>
+	
+			<layer name="txt_exposure"        style="lensflare_txt_style" y="150" html="Exposure bias" />
+			<layer name="btn_value_exposure+" style="lensflare_btn_style|lensflare_btn_txt_style" x="40"  y="174" width="24" html="+" onclick="value_exposure+();"/>
+			<layer name="btn_value_exposure-" style="lensflare_btn_style|lensflare_btn_txt_style" x="-40" y="174" width="24" html="-" onclick="value_exposure-();"/>
+			<layer name="txt_value_exposure"  style="lensflare_message_style" y="174" html="calc:lensflare_settings.exposure == true ? get(lensflare_settings.exposure_bias) : null"/>
+	
+			<layer name="btn_get_code" style="lensflare_btn_style|lensflare_btn_txt_style" x="0"  y="212" width="80" html="Get code" onclick="get_code();"/>
+	
+			<layer name="fps_display" style="lensflare_txt_style" y="246" onloaded="fps_install();"/>
+	
+			<layer name="panosphera" style="lensflare_txt_style" y="272" handcursor="true" interactivecontent="true" html="data:link_panosphera"/>
+		</layer>
+	</layer>
+	<data name="link_panosphera"><![CDATA[by <a href="#" target="_blank" style="color:#DDDDDD; text-decoration: none;">panosphera.ru</a>]]></data>
+	
+	<action name="fps_install" scope="local">
+			setinterval(fps_plugin, 0.5,
+				calc(layer[fps_display].html, 'FPS: ' + ((display.currentfps+0.5) BOR 0));
+			);
+	</action>
+	
+	<action name="alpha_sun+" scope="local">
+		if(lensflare_settings.sun LT 1, inc(lensflare_settings.sun, 0.1, 1, 0));
+		roundval(lensflare_settings.sun, 1);
+		set(layer[txt_alpha_sun].html, get:lensflare_settings.sun);
+		set(hotspot[lf_2].transparent, get:lensflare_settings.sun);
+	</action>
+	<action name="alpha_sun-" scope="local">
+		if(lensflare_settings.sun GT 0, dec(lensflare_settings.sun, 0.1, 0, 1));
+		roundval(lensflare_settings.sun, 1);
+		set(layer[txt_alpha_sun].html, get:lensflare_settings.sun);
+		set(hotspot[lf_2].transparent, get:lensflare_settings.sun);
+	</action>
+	
+	<action name="alpha_glare+" scope="local">
+		if(lensflare_settings.glare LT 1, inc(lensflare_settings.glare, 0.1, 1, 0));
+		roundval(lensflare_settings.glare, 1);
+		set(layer[txt_alpha_glare].html, get:lensflare_settings.glare);
+		set(hotspot[lf_1].transparent,   get:lensflare_settings.glare);
+	</action>
+	<action name="alpha_glare-" scope="local">
+		if(lensflare_settings.glare GT 0, dec(lensflare_settings.glare, 0.1, 0, 1));
+		roundval(lensflare_settings.glare, 1);
+		set(layer[txt_alpha_glare].html, get:lensflare_settings.glare);
+		set(hotspot[lf_1].transparent,   get:lensflare_settings.glare);
+	</action>
+	
+	<action name="alpha_r_ring+" scope="local">
+		if(lensflare_settings.r_ring LT 1, inc(lensflare_settings.r_ring, 0.05, 1, 0));
+		roundval(lensflare_settings.r_ring, 2);
+		set(layer[txt_alpha_r_ring].html, get:lensflare_settings.r_ring);
+		set(hotspot[lf_21].transparent,   get:lensflare_settings.r_ring);
+	</action>
+	<action name="alpha_r_ring-" scope="local">
+		if(lensflare_settings.r_ring GT 0, dec(lensflare_settings.r_ring, 0.05, 0, 1));
+		roundval(lensflare_settings.r_ring, 2);
+		set(layer[txt_alpha_r_ring].html, get:lensflare_settings.r_ring);
+		set(hotspot[lf_21].transparent,   get:lensflare_settings.r_ring);
+	</action>
+	
+	<action name="value_exposure+" scope="local">
+		if(lensflare_settings.exposure == true,
+			if(lensflare_settings.exposure_bias LT 1, inc(lensflare_settings.exposure_bias, 0.1, 1, 0));
+			roundval(lensflare_settings.exposure_bias, 1);
+			set(layer[txt_value_exposure].html, get:lensflare_settings.exposure_bias);
+		);
+	</action>
+	<action name="value_exposure-" scope="local">
+		if(lensflare_settings.exposure == true,
+			if(lensflare_settings.exposure_bias GT -2, dec(lensflare_settings.exposure_bias, 0.1, -2, 0));
+			roundval(lensflare_settings.exposure_bias, 1);
+			set(layer[txt_value_exposure].html, get:lensflare_settings.exposure_bias);
+		);
+	</action>
+	
+	<action name="place_the_sun" scope="local">
+		screentosphere(mouse.x, mouse.y, m_ath, m_atv);
+		roundval(m_ath,1);
+		roundval(m_atv,1);
+		tween(style[lf_style].ath, get(m_ath));
+		tween(style[lf_style].atv, get(m_atv));
+	</action>
+	<action name="get_code" scope="local">
+		showlog();
+		trace('copy these values and paste into lensflare_settings', ' (for scene name=&quot;', get(scene[get(xml.scene)].name), '&quot;):');
+		trace('ath=','&quot;',get(style[lf_style].ath),'&quot;',
+				 ' atv=','&quot;',get(style[lf_style].atv),'&quot;',
+				 ' sun=','&quot;',get(lensflare_settings.sun),'&quot;',
+				 ' glare=','&quot;',get(lensflare_settings.glare),'&quot;',
+				 ' r_ring=','&quot;',get(lensflare_settings.r_ring),'&quot;',
+				 ' exposure=','&quot;',get(lensflare_settings.exposure),'&quot;',
+				 ' exposure_bias=','&quot;',calc(lensflare_settings.exposure == true ? get(lensflare_settings.exposure_bias) : 0),'&quot;');
+	</action>
+	<events name="update_val_lensflare" onnewpano="
+		set(layer[txt_alpha_sun].html, get:lensflare_settings.sun);
+		set(layer[txt_alpha_glare].html, get:lensflare_settings.glare);
+		set(layer[txt_alpha_r_ring].html, get:lensflare_settings.r_ring);
+		"/>
+	
+	<action name="draglayer">
+		copy(drag_currentx, x);
+		copy(drag_currenty, y);
+		copy(drag_stagex, mouse.stagex);
+		copy(drag_stagey, mouse.stagey);
+		indexoftxt(align_contains_right, get(align), 'right');
+		indexoftxt(align_contains_bottom, get(align), 'bottom');
+		calc(drag_align_x, align_contains_right GE 0 ? -1 : +1);
+		calc(drag_align_y, align_contains_bottom GE 0 ? -1 : +1);
+		asyncloop(pressed,
+			calc(x, drag_currentx + (mouse.stagex - drag_stagex)*drag_align_x);
+			calc(y, drag_currenty + (mouse.stagey - drag_stagey)*drag_align_y);
+			);
+	</action>
+	
+</krpano>
