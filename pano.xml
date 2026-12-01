@@ -1,0 +1,1420 @@
+<krpano version="1.21" title="凤栖凰城田源最终效果图">
+    <include url="skin/lensflare.xml" />
+
+ 
+    <include url="skin/vtourskin.xml" />
+        
+    <plugin name="zfilter" url="%SWFPATH%/plugins/zfilter.js" preload="true" keep="true" phase="1" regkey="" enabled="true" blendmode="add"/>
+    <events name="pano_zfilter_events" keep="true" onnewscene="apply_zfilter();" />
+
+    <skin_settings maps="false"
+                   maps_type="bing"
+                   maps_bing_api_key=""
+                   maps_zoombuttons="false"
+                   gyro="true"
+                   webvr="true"
+                   webvr_gyro_keeplookingdirection="false"
+                   webvr_prev_next_hotspots="true"
+                   littleplanetintro="true"
+                   title="true"
+                   thumbs="true"
+                   thumbs_width="60" thumbs_height="60" thumbs_padding="8" thumbs_crop="0|0|500|500"
+                   thumbs_opened="true"
+                   thumbs_text="true"
+                   thumbs_dragging="true"
+                   thumbs_onhoverscrolling="false"
+                   thumbs_scrollbuttons="true"
+                   thumbs_scrollindicator="true"
+                   thumbs_loop="false"
+                   tooltips_buttons="false"
+                   tooltips_thumbs="false"
+                   tooltips_hotspots="false"
+                   tooltips_mapspots="false"
+                   deeplinking="false"
+                   loadscene_flags="MERGE"
+                   loadscene_blend="OPENBLEND(0.5, 0.0, 0.75, 0.05, linear)"
+                   loadscene_blend_prev="SLIDEBLEND(0.5, 180, 0.75, linear)"
+                   loadscene_blend_next="SLIDEBLEND(0.5,   0, 0.75, linear)"
+                   loadingtext="加载中..."
+                   layout_width="100%"
+                   layout_maxwidth=""
+                   controlbar_width="-24"
+                   controlbar_height="40"
+                   controlbar_offset="20"
+                   controlbar_offset_closed="-40"
+                   controlbar_overlap.no-fractionalscaling="10"
+                   controlbar_overlap.fractionalscaling="0"
+                   design_skin_images="vtourskin.png"
+                   design_bgcolor="0x2D3E50"
+                   design_bgalpha="0.8"
+                   design_bgborder="0"
+                   design_bgroundedge="1"
+                   design_bgshadow="0 4 10 0x000000 0.3"
+                   design_thumbborder_bgborder="2 0xFFFFFF 1.0"
+                   design_thumbborder_padding="1"
+                   design_thumbborder_bgroundedge="0"
+                   design_text_css=""
+                   design_text_shadow="1"
+    />
+    <include url="skin/vtourskin_design_new.xml"  />
+    <action name="startup" autorun="onstart">
+
+        if(startscene === null, set(startscene, scene_458905802); );
+        if(startscene === null OR !scene[get(startscene)], copy(startscene,scene[0].name); );
+        loadscene(get(startscene), null, MERGE);
+        if(autorotate.enabled,bombtimer());
+        if(startactions !== null, startactions() );
+        if(device.mobile,
+        for(set(i,0),i LT hotspot.count,inc(i),
+        txtadd(spotname,'hotspot',get(hotspot[get(i)].id));
+        set(hotspot[get(spotname)].scale, 0.35);
+        ););
+        js(loadView(););
+        set(layer[skin_control_bar].visible, false);
+    </action>
+    <autorotate enabled="true" waittime="6.0" speed="8" />
+
+    
+    <plugin name="soundinterface" url.flash="%SWFPATH%/plugins/soundinterface.swf" url.html5="%SWFPATH%/plugins/soundinterface.js" rootpath="" preload="true" keep="true"/>
+    <style name="textfield" url="%SWFPATH%/plugins/textfield.swf" background="false" css="font-size:14px; color:#FFFFFF;font-family:微软雅黑, Arial, Helvetica, sans-serif;"/>
+    <action name="resizelogcontainer">
+        calc(show_fsbutton,device.mobile == true);
+        if(show_fsbutton,
+        set(layer[author].css,"font-size:14px; color:#FFFFFF;font-family:微软雅黑, Arial, Helvetica, sans-serif;");
+        set(layer[viewnum].css,"font-size:12px; color:#FFFFFF;");
+                    set(layer[author].x,10);set(layer[author].y,6);
+            set(layer[iconview].x,10);set(layer[iconview].y,30);
+            set(layer[viewnum].x,24);set(layer[viewnum].y,25);        set(layer[jelogo].x,10);set(layer[jelogo].y,50);set(layer[jelogo].scale,0.6);
+        set(layer[iconview].scale,0.6);
+                );
+    </action>
+
+    <layer name="logcontainer" keep="true" type="container" bgcolor="0x000000"  bgalpha="0" align="lefttop" x="0" y="0" width="300" onloaded="resizelogcontainer" enabled="true">
+        
+        <layer name="author" align="lefttop" style="textfield"  x="20" y="15" html="" css="font-size:18px; color:#FFFFFF;font-family:微软雅黑, Arial, Helvetica, sans-serif;" onclick="calc(resizesuport,device.mobile == true);" />
+        <layer name="iconview" align="lefttop" url="skin/eye.png" x="20" y="58" />
+        <layer name="viewnum" align="lefttop" style="textfield"  x="40" y="50" html="" css="font-size:16px; color:#FFFFFF; font-family:微软雅黑, Arial, Helvetica, sans-serif;" onclick="calc(resizesuport,device.mobile == true);" />        <layer name="jelogo" width="200" height="50" align="lefttop" x="20" y="85" url="skin/logo.png" scale="0.9" alpha="0.6" visible="true"  />
+    </layer>
+
+    <layer name="suport" keep="true" alpha="1" scale="0.6" align="rightbottom" style="textfield" css="color:#dddddd" x="70" y="10" html="技术支持：建E网" onloaded="calc(resizesuport,device.mobile == true);if(resizesuport,set(layer[suport].y,4);set(layer[suport].x,40);set(layer[suport].css,font-size:10px;color:#ddd););" />
+
+    
+    
+    <action name="layout_flat_hotspots" type="Javascript"><![CDATA[
+    var events = krpano.get('events[flat_hotspot_layout]');
+    if (!events || events.onviewchanged) return;
+
+    var frame = 0;
+    var margins = new Map();
+    var observed = new WeakMap();
+    var observer = window.ResizeObserver ? new ResizeObserver(schedule) : new MutationObserver(function(changes) {
+        changes.forEach(function(change) {
+            var sprite = change.target;
+            var size = spriteSize(sprite);
+            if (observed.get(sprite) !== size) {
+                observed.set(sprite, size);
+                schedule();
+            }
+        });
+    });
+    var lastView = '';
+
+    function schedule() {
+        if (!frame) frame = requestAnimationFrame(layout);
+    }
+
+    function spriteSize(sprite) {
+        var style = sprite.style;
+        return [style.width, style.height, style.display, style.visibility, style.transform].join('|');
+    }
+
+    function bounds(hotspot, scaleX, scaleY) {
+        if (!hotspot || !hotspot.sprite) return null;
+        var sprite = hotspot.sprite;
+        if (!observed.has(sprite)) {
+            observed.set(sprite, spriteSize(sprite));
+            if (window.ResizeObserver) observer.observe(sprite);
+            else observer.observe(sprite, { attributeFilter: ['style'] });
+        }
+        if (!hotspot.visible || hotspot.alpha === 0) return null;
+        var rect = sprite.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        // 去掉上次的贴边位移，始终从播放器当前投影的位置计算。
+        var previous = margins.get(sprite);
+        var dx = previous ? previous.x * scaleX : 0;
+        var dy = previous ? previous.y * scaleY : 0;
+        return { left: rect.left - dx, right: rect.right - dx, top: rect.top - dy, bottom: rect.bottom - dy };
+    }
+
+    function offset(start, end, min, max, cssScale) {
+        if (end - start > max - min) return null;
+        if (start < min) return Math.ceil((min - start) / cssScale);
+        if (end > max) return Math.floor((max - end) / cssScale);
+        return 0;
+    }
+
+    function move(sprite, x, y) {
+        if (!sprite) return;
+        var previous = margins.get(sprite);
+        if (!previous) {
+            if (!x && !y) return;
+            previous = { left: sprite.style.marginLeft, top: sprite.style.marginTop };
+            margins.set(sprite, previous);
+        }
+        if (previous.x === x && previous.y === y) return;
+        sprite.style.marginLeft = x ? 'calc(' + (previous.left || '0px') + ' + ' + x + 'px)' : previous.left;
+        sprite.style.marginTop = y ? 'calc(' + (previous.top || '0px') + ' + ' + y + 'px)' : previous.top;
+        previous.x = x;
+        previous.y = y;
+        if (!x && !y) margins.delete(sprite);
+    }
+
+    function layout() {
+        frame = 0;
+        var image = krpano.image;
+        if (!image || image.type !== 'flat' || image.loadstate < 2) return;
+        var control = krpano.display.controllayer;
+        var rect = control.getBoundingClientRect();
+        var area = krpano.area;
+        if (!rect.width || !rect.height || !area.pixelwidth || !area.pixelheight) return;
+        var halfW = image.hfov / 2, halfH = image.vfov / 2, centerY = Number(image.voffset) || 0;
+        var start = krpano.actions.spheretoscreen(-halfW, centerY - halfH);
+        var end = krpano.actions.spheretoscreen(halfW, centerY + halfH);
+        if (!start || !end || !(start.x < end.x && start.y < end.y)) return;
+        // 投影使用播放器坐标，DOM 包围盒使用浏览器坐标，两者在移动端可有不同的比例。
+        var left = rect.left + start.x * rect.width / area.pixelwidth;
+        var right = rect.left + end.x * rect.width / area.pixelwidth;
+        var top = rect.top + start.y * rect.height / area.pixelheight;
+        var bottom = rect.top + end.y * rect.height / area.pixelheight;
+        var scaleX = rect.width / control.offsetWidth, scaleY = rect.height / control.offsetHeight;
+
+        var groups = new Map();
+        krpano.hotspot.getArray().forEach(function(hotspot) {
+            var match = /^(hotspot|hotspotname|zhutext)(\d+)$/.exec(hotspot.name);
+            if (!match) return;
+            var group = groups.get(match[2]);
+            if (!group) {
+                group = {};
+                groups.set(match[2], group);
+            }
+            group[match[1]] = hotspot;
+        });
+
+        // 先量完所有图标和可见名称，再移动整组（含可点击的名称和文字说明）。
+        groups.forEach(function(group) {
+            var icon = bounds(group.hotspot, scaleX, scaleY);
+            var label = bounds(group.hotspotname, scaleX, scaleY);
+            var main = icon || label;
+            group.x = group.y = 0;
+            if (!main) return;
+            label = label || main;
+            var dx = offset(Math.min(main.left, label.left), Math.max(main.right, label.right), left, right, scaleX);
+            var dy = offset(Math.min(main.top, label.top), Math.max(main.bottom, label.bottom), top, bottom, scaleY);
+            group.x = dx !== null ? dx : offset(main.left, main.right, left, right, scaleX) || 0;
+            group.y = dy !== null ? dy : offset(main.top, main.bottom, top, bottom, scaleY) || 0;
+        });
+        groups.forEach(function(group) {
+            if (group.hotspot) move(group.hotspot.sprite, group.x, group.y);
+            if (group.hotspotname) move(group.hotspotname.sprite, group.x, group.y);
+            if (group.zhutext) move(group.zhutext.sprite, group.x, group.y);
+        });
+    }
+
+    events.onviewchanged = function() {
+        // 动画热点切帧也会触发重绘，视角不变时沿用上一次的贴边结果。
+        var view = krpano.view;
+        var current = [view.hlookat, view.vlookat, view.fov, view.camroll, view.distortion, krpano.stagescale].join('|');
+        if (current !== lastView) {
+            lastView = current;
+            schedule();
+        }
+    };
+    events.onresize = events.onloadcomplete = events.onlayoutgraphchanged = schedule;
+    events.onremovepano = function() {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        margins.forEach(function(previous, sprite) { move(sprite, 0, 0); });
+    };
+    schedule();
+]]></action>
+
+
+    <action name="do_crop_animation">
+        registerattribute(xframes, calc((imagewidth / %1) BOR 0)); registerattribute(yframes, calc((imageheight / %2) BOR 0)); registerattribute(frames, calc(xframes * yframes)); registerattribute(frame, 0); set(crop, '0|0|%1|%2'); setinterval(calc('crop_anim_' + name), calc(1.0 / %3), if(loaded, inc(frame); if(frame GE frames, if(onlastframe !== null, onlastframe() ); set(frame,0); ); mod(xpos, frame, xframes); div(ypos, frame, xframes); Math.floor(ypos); mul(xpos, %1); mul(ypos, %2); calc(crop, xpos + '|' + ypos + '|%1|%2'); , clearinterval(calc('crop_anim_' + name)); ); );
+    </action>
+
+    <action name="position_hotspot_text">
+        if(hotspot[%1] AND hotspot[%2] AND hotspot[%1].text_position,
+        copy(hotspot[%1].ath, hotspot[%2].ath);
+        copy(hotspot[%1].atv, hotspot[%2].atv);
+        calc(_text_name_width, hotspot[%2].width * hotspot[%2].scale);
+        calc(_text_name_height, hotspot[%2].height * hotspot[%2].scale);
+        copy(_text_name_x, hotspot[%2].ox);
+        copy(_text_name_y, hotspot[%2].oy);
+        indexoftxt(_text_name_edge, get(hotspot[%2].edge), 'left');
+        if(_text_name_edge GE 0, calc(_text_name_x, _text_name_x + _text_name_width / 2); );
+        indexoftxt(_text_name_edge, get(hotspot[%2].edge), 'right');
+        if(_text_name_edge GE 0, calc(_text_name_x, _text_name_x - _text_name_width / 2); );
+        indexoftxt(_text_name_edge, get(hotspot[%2].edge), 'top');
+        if(_text_name_edge GE 0, calc(_text_name_y, _text_name_y + _text_name_height / 2); );
+        indexoftxt(_text_name_edge, get(hotspot[%2].edge), 'bottom');
+        if(_text_name_edge GE 0, calc(_text_name_y, _text_name_y - _text_name_height / 2); );
+        copy(_text_anchor_x, _text_name_x);
+        copy(_text_anchor_y, _text_name_y);
+        calc(_text_group_top, _text_name_y - _text_name_height / 2);
+        calc(_text_group_bottom, _text_name_y + _text_name_height / 2);
+        calc(_text_group_left, _text_name_x - _text_name_width / 2);
+        calc(_text_group_right, _text_name_x + _text_name_width / 2);
+        
+        copy(_text_name_top, _text_group_top);
+        copy(_text_name_bottom, _text_group_bottom);
+        copy(_text_name_left, _text_group_left);
+        copy(_text_name_right, _text_group_right);
+        if(hotspot[%1].text_position == 'top' OR hotspot[%1].text_position == 'bottom', set(_text_anchor_x, 0); );
+        set(_text_icon_name, %2);
+        txtreplace(_text_icon_name, 'hotspotname', 'hotspot');
+        if(hotspot[get(_text_icon_name)],
+        copy(_text_anchor_x, hotspot[get(_text_icon_name)].ox);
+        copy(_text_anchor_y, hotspot[get(_text_icon_name)].oy);
+        copy(_text_icon_width, hotspot[get(_text_icon_name)].width);
+        copy(_text_icon_height, hotspot[get(_text_icon_name)].height);
+        if(_text_icon_width LE 0, copy(_text_icon_width, hotspot[get(_text_icon_name)].imagewidth); );
+        if(_text_icon_height LE 0, copy(_text_icon_height, hotspot[get(_text_icon_name)].imageheight); );
+        if(_text_icon_width LE 0, set(_text_icon_width, 128); );
+        if(_text_icon_height LE 0, set(_text_icon_height, 128); );
+        if(hotspot[get(_text_icon_name)].crop AND hotspot[get(_text_icon_name)].crop != '',
+        if(hotspot[get(_text_icon_name)].width LE 0, set(_text_icon_width, 128); );
+        if(hotspot[get(_text_icon_name)].height LE 0, set(_text_icon_height, 128); );
+        );
+        mul(_text_icon_width, hotspot[get(_text_icon_name)].scale);
+        mul(_text_icon_height, hotspot[get(_text_icon_name)].scale);
+        copy(hotspot[%1].ath, hotspot[get(_text_icon_name)].ath);
+        copy(hotspot[%1].atv, hotspot[get(_text_icon_name)].atv);
+        calc(_text_group_top, _text_anchor_y - _text_icon_height / 2);
+        calc(_text_group_bottom, _text_anchor_y + _text_icon_height / 2);
+        calc(_text_group_left, _text_anchor_x - _text_icon_width / 2);
+        calc(_text_group_right, _text_anchor_x + _text_icon_width / 2);
+        
+        if(hotspot[%2].visible AND hotspot[%1].edge == hotspot[%2].edge,
+        if(hotspot[%1].text_position == 'top', sub(_text_group_top, _text_name_height); sub(_text_group_top, 8); );
+        if(hotspot[%1].text_position == 'bottom', add(_text_group_bottom, _text_name_height); add(_text_group_bottom, 8); );
+        if(hotspot[%1].text_position == 'left', sub(_text_group_left, _text_name_width); sub(_text_group_left, 8); );
+        if(hotspot[%1].text_position == 'right', add(_text_group_right, _text_name_width); add(_text_group_right, 8); );
+        );
+        if(hotspot[%2].visible,
+        if(_text_name_top LT _text_group_top, copy(_text_group_top, _text_name_top); );
+        if(_text_name_bottom GT _text_group_bottom, copy(_text_group_bottom, _text_name_bottom); );
+        if(_text_name_left LT _text_group_left, copy(_text_group_left, _text_name_left); );
+        if(_text_name_right GT _text_group_right, copy(_text_group_right, _text_name_right); );
+        );
+        );
+        copy(_text_name_x, _text_anchor_x);
+        copy(_text_name_y, _text_anchor_y);
+        
+        if(hotspot[%1].text_position == 'top',
+        calc(_text_name_y, _text_group_top - 8);
+        if(hotspot[%2].visible, sub(_text_name_y, 8); );
+        );
+        if(hotspot[%1].text_position == 'bottom', calc(_text_name_y, _text_group_bottom + 8); );
+        if(hotspot[%1].text_position == 'left', calc(_text_name_x, _text_group_left - 8); );
+        if(hotspot[%1].text_position == 'right', calc(_text_name_x, _text_group_right + 8); );
+        calc(hotspot[%1].ox, _text_name_x + hotspot[%1].text_offset_x);
+        calc(hotspot[%1].oy, _text_name_y - hotspot[%1].text_offset_y);
+        );
+    </action>
+
+    <action name="anchor_hotspot_mark" type="Javascript"><![CDATA[
+        var markName = args[1];
+        var mark = krpano.get('hotspot[' + markName + ']');
+        if (!mark || mark.mark_anchored || mark.mark_anchor_pending) {
+            return;
+        }
+        mark.mark_anchor_pending = true;
+        requestAnimationFrame(function updateMarkAnchor() {
+            if (krpano.get('hotspot[' + markName + ']') !== mark || mark.mark_anchored) {
+                mark.mark_anchor_pending = false;
+                return;
+            }
+            var planetIntro = krpano.get('skin_settings.littleplanetintro');
+            var introInfo = krpano.get('lpinfo');
+            var distortion = Number(krpano.get('view.distortion') || 0);
+            if ((planetIntro === true || planetIntro === 'true') &&
+                ((introInfo && introInfo.scene === krpano.get('xml.scene')) || Math.abs(distortion) > 0.00001)) {
+                requestAnimationFrame(updateMarkAnchor);
+                return;
+            }
+            mark.mark_anchor_pending = false;
+            var screen = krpano.actions.spheretoscreen(Number(mark.ath), Number(mark.atv));
+            if (!screen || !isFinite(screen.x) || !isFinite(screen.y)) {
+                return;
+            }
+            var paddingX = mark.edge === 'right' ? -8 : (mark.edge === 'left' ? 8 : 0);
+            var paddingY = mark.edge === 'bottom' ? -5 : (mark.edge === 'top' ? 5 : 0);
+            var anchor = krpano.actions.screentosphere(screen.x + Number(mark.ox || 0) + paddingX, screen.y + Number(mark.oy || 0) + paddingY);
+            if (!anchor || !isFinite(anchor.x) || !isFinite(anchor.y)) {
+                return;
+            }
+            mark.ath = anchor.x;
+            mark.atv = anchor.y;
+            mark.ox = 0;
+            mark.oy = 0;
+            mark.padding = '0';
+            mark.mark_anchored = true;
+        });
+    ]]>
+    </action>
+
+    <action name="position_hotspot_name">
+        if(hotspot[%1] AND hotspot[%1].edge == 'bottom',
+        copy(_name_icon_height, hotspot[%2].height);
+        if(_name_icon_height LE 0, copy(_name_icon_height, hotspot[%2].imageheight); );
+        mul(_name_icon_height, hotspot[%2].scale);
+        div(_name_icon_offset, _name_icon_height, -2);
+        sub(_name_icon_offset, 8);
+        add(_name_icon_offset, %3);
+        set(hotspot[%1].oy, get(_name_icon_offset));
+        set(_text_hotspot_name, %1);
+        txtreplace(_text_hotspot_name, 'hotspotname', 'zhutext');
+        position_hotspot_text(get(_text_hotspot_name), %1);
+        );
+    </action>
+
+    <textstyle name="STYLE12" font="微软雅黑" fontsize.no-mobile="18" fontsize.mobile="18" bold="false" background="true" backgroundcolor="0x333333" backgroundalpha="0.8" border="false" textcolor="0xFFFFFF"  padding="6 12" roundedge="5" origin="cursor" edge="bottom" textalign="none" xoffset="0" yoffset.no-touch="-5" yoffset.touch="-40"/>
+
+    <action name="delhotspot">
+        removehotspot(%1);
+    </action>
+    <scene name="scene_458905802" title="客厅" id="458905802" thumburl="pano/20261128/32-150932_six_ad7c6d9ee1a7_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380218267" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="客厅视角" html="客厅视角" atv="0.584034" ath="34.9608" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380218267,5););" onautosized="position_hotspot_text(zhutext380218267, hotspotname380218267);" onloaded="if(device.mobile, set(hotspot[hotspotname380218267].padding,'2 5');set(hotspot[hotspotname380218267].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380218267" url="hotspot/spot11_gif.png" onhover="js(hotspotmove(380218267));" atv="0.584034" ath="34.9608" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380218267,5););" />
+                
+                                    
+            
+            
+            
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380218327" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="楼梯" html="楼梯" atv="-4.74857" ath="182.305" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380218327,5););" onautosized="position_hotspot_text(zhutext380218327, hotspotname380218327);" onloaded="if(device.mobile, set(hotspot[hotspotname380218327].padding,'2 5');set(hotspot[hotspotname380218327].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380218327" url="hotspot/spot11_gif.png" onhover="js(hotspotmove(380218327));" atv="-4.74857" ath="182.305" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380218327,5););" />
+                
+                                    
+            
+            
+            
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380218375" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="餐厨区" html="餐厨区" atv="2.8436" ath="288.493" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380218375,5););" onautosized="position_hotspot_text(zhutext380218375, hotspotname380218375);" onloaded="if(device.mobile, set(hotspot[hotspotname380218375].padding,'2 5');set(hotspot[hotspotname380218375].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380218375" url="hotspot/spot11_gif.png" onhover="js(hotspotmove(380218375));" atv="2.8436" ath="288.493" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380218375,5););" />
+                
+                                    
+            
+            
+            
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-150932_six_ad7c6d9ee1a7_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-150932_six_ad7c6d9ee1a7_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905802"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905802"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905802"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905802"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905803" title="入户门厅" id="458905803" thumburl="pano/20261126/32-085948_six_1886417d9760_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380218417" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="入户门厅" html="入户门厅" atv="0" ath="0" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380218417,5););" onautosized="position_hotspot_text(zhutext380218417, hotspotname380218417);" onloaded="if(device.mobile, set(hotspot[hotspotname380218417].padding,'2 5');set(hotspot[hotspotname380218417].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380218417" url="hotspot/spot11_gif.png" onhover="js(hotspotmove(380218417));" atv="0" ath="0" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380218417,5););" />
+                
+                                    
+            
+            
+            
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261126/32-085948_six_1886417d9760_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261126/32-085948_six_1886417d9760_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905803"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905803"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905803"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905803"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905804" title="餐厨区" id="458905804" thumburl="pano/20261128/32-150947_six_96aa507c8892_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-150947_six_96aa507c8892_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-150947_six_96aa507c8892_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905804"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905804"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905804"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905804"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905805" title="一楼主卧" id="458905805" thumburl="pano/20261128/32-150957_six_66e6641cc815_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380584949" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="卧室视角" html="卧室视角" atv="0" ath="0" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380584949,5););" onautosized="position_hotspot_text(zhutext380584949, hotspotname380584949);" onloaded="if(device.mobile, set(hotspot[hotspotname380584949].padding,'2 5');set(hotspot[hotspotname380584949].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380584949" url="hotspot/spot11_gif.png" onhover="js(hotspotmove(380584949));" atv="0" ath="0" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380584949,5););" />
+                
+                                    
+            
+            
+            
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-150957_six_66e6641cc815_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-150957_six_66e6641cc815_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905805"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905805"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905805"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905805"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905809" title="一楼主卫生间" id="458905809" thumburl="pano/20261126/32-090941_six_574d68fc5c51_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261126/32-090941_six_574d68fc5c51_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261126/32-090941_six_574d68fc5c51_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905809"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905809"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905809"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905809"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905812" title="一楼主卫生间淋浴区" id="458905812" thumburl="pano/20261128/32-154948_six_ac735d11b2c7_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-154948_six_ac735d11b2c7_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-154948_six_ac735d11b2c7_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905812"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905812"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905812"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905812"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905806" title="儿童房1" id="458905806" thumburl="pano/20261128/32-151010_six_2a68f5a68756_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-151010_six_2a68f5a68756_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-151010_six_2a68f5a68756_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905806"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905806"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905806"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905806"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905814" title="一楼大儿子房" id="458905814" thumburl="pano/20261128/32-151024_six_b7a910d2bafb_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-151024_six_b7a910d2bafb_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-151024_six_b7a910d2bafb_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905814"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905814"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905814"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905814"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905807" title="二楼主卧" id="458905807" thumburl="pano/20261128/32-151040_six_ca679a111858_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380585037" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="卧室视角" html="卧室视角" atv="0" ath="0" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380585037,5););" onautosized="position_hotspot_text(zhutext380585037, hotspotname380585037);" onloaded="if(device.mobile, set(hotspot[hotspotname380585037].padding,'2 5');set(hotspot[hotspotname380585037].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380585037" url="hotspot/spot11_gif.png" onhover="js(hotspotmove(380585037));" atv="0" ath="0" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380585037,5););" />
+                
+                                    
+            
+            
+            
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-151040_six_ca679a111858_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-151040_six_ca679a111858_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905807"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905807"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905807"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905807"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905808" title="二楼电竞房" id="458905808" thumburl="pano/20261128/32-151931_six_63c9bbc932b2_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-151931_six_63c9bbc932b2_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-151931_six_63c9bbc932b2_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905808"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="-0.2"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905808"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905808"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905808"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905810" title="二楼主卫生间" id="458905810" thumburl="pano/20261128/32-154918_six_26755a9ab6e3_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-154918_six_26755a9ab6e3_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-154918_six_26755a9ab6e3_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905810"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905810"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905810"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905810"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_458905813" title="一楼次卫生间" id="458905813" thumburl="pano/20261128/32-154932_six_b5ad563ee9f2_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-154932_six_b5ad563ee9f2_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-154932_six_b5ad563ee9f2_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_458905813"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_458905813"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_458905813"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_458905813"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene><scene name="scene_459078047" title="景观阳台" id="459078047" thumburl="pano/20261128/32-191555_six_65e295f9fe52_kjl.tiles/preview.jpg" lat="" lng="" heading="" isflat="0" onstart="js(onloadscenerun());"   z_gamma="2.2" z_brightness="0" z_contrast="0" z_exposure="0" z_hue="0" z_saturate="0" z_blur="0" z_blendcolor="0" z_vignettecolor="0" z_mixcolor="0" >
+        
+
+            
+                                                <hotspot zorder="10" renderer="css3d" name="hotspotname380584820" style="textfield" css="color:#FFFFFF; font-size:14px; " htmlbak="露台视角" html="露台视角" atv="-0.976528" ath="27.3373" background="true" backgroundcolor="0x000000" backgroundalpha="0.5" padding="5 8" roundedge="5" align="top" edge="bottom" oy="-18" onclick="js(showBox(380584820,5););" onautosized="position_hotspot_text(zhutext380584820, hotspotname380584820);" onloaded="if(device.mobile, set(hotspot[hotspotname380584820].padding,'2 5');set(hotspot[hotspotname380584820].css, color:#FFFFFF; font-size:14px; ); );" />                                <hotspot zorder="10" renderer="css3d" name="hotspot380584820" url="hotspot/spot8_gif.png" onhover="js(hotspotmove(380584820));" atv="-0.976528" ath="27.3373" scale="0.5"   onloaded="do_crop_animation(128,128, 40);" onclick="js(showBox(380584820,5););" />
+                
+                                    
+            
+            
+            
+        
+        
+
+
+        <view vlookat="0" hlookat="0" fovtype="MFOV" fov="110"
+                                                limitview="auto" fovmin="60" fovmax="140"        />
+
+                <preview url="pano/20261128/32-191555_six_65e295f9fe52_kjl.tiles/preview.jpg" />
+        <image>
+            <cube url="pano/20261128/32-191555_six_65e295f9fe52_kjl.tiles/%s.jpg" />
+        </image>
+        
+        
+        
+        <plugin name="pp_light_459078047"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_light.js"
+                enabled="true"
+                exposure="0.1"
+                lights="0"
+                shadows="0"
+                filterrange="0"
+                masking="0"
+                order="1"
+                phase="1"
+        />
+
+        <plugin name="pp_sharpen_459078047"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_sharpen.js"
+                enabled="true"
+                strength="0"
+                range="0"
+                luminanceonly="true"
+                order="2"
+                phase="1"
+        />
+
+        <plugin name="pp_blur_459078047"
+                keep="false"
+                url="%SWFPATH%/plugins/pp_blur.js"
+                enabled="true"
+                range="0"
+                linearrgb="false"
+                mirroredges="true"
+                order="3"
+                phase="1"
+        />
+
+                        
+                <plugin name="snow_459078047"
+                        url="%SWFPATH%/plugins/snow.js"
+                        floor="0.7"
+                        imageurl=""
+                        mode="image"
+                        blendmode="normal"
+                        flakes=""
+                        imagescale="0.5"
+                        speed=""
+                        shake="4.0"
+                        speedvariance="2.0"
+                        spreading="2.0"
+                        wind="0.0"
+                        invert="false"
+                        rainwidth="1.0"
+                />
+        </scene>
+    
+    <action name="apply_zfilter">
+        copy(plugin[zfilter].gamma, scene[get(xml.scene)].z_gamma);
+        copy(plugin[zfilter].brightness, scene[get(xml.scene)].z_brightness);
+        copy(plugin[zfilter].contrast, scene[get(xml.scene)].z_contrast);
+        copy(plugin[zfilter].exposure, scene[get(xml.scene)].z_exposure);
+        copy(plugin[zfilter].hue, scene[get(xml.scene)].z_hue);
+        copy(plugin[zfilter].saturate, scene[get(xml.scene)].z_saturate);
+        copy(plugin[zfilter].blur, scene[get(xml.scene)].z_blur);
+        copy(plugin[zfilter].blendcolor, scene[get(xml.scene)].z_blendcolor);
+        copy(plugin[zfilter].vignettecolor, scene[get(xml.scene)].z_vignettecolor);
+        copy(plugin[zfilter].mixcolor, scene[get(xml.scene)].z_mixcolor);
+    </action>
+
+    <action name="skin_addthumbs" scope="local">
+        if(skin_settings.thumbs == false,
+        set(layer[skin_btn_thumbs].visible,false);
+        ,
+        copy(thumbwidth, skin_settings.thumbs_width);
+        copy(thumbheight, skin_settings.thumbs_height);
+        copy(thumbpadding, skin_settings.thumbs_padding);
+        copy(thumbcrop, skin_settings.thumbs_crop);
+
+        calc(thumbxoffset, thumbwidth + thumbpadding);
+        calc(thumbxcenter, thumbxoffset * 0.5);
+
+        set(temp_count,0);
+        for(set(i,0), i LT scene.count, inc(i),
+        if(scene[get(i)].ignore_thumb != false,
+        calc(temp_count,temp_count+1);
+        );
+        );
+        calc(thumbbarwidth, thumbxoffset * temp_count + thumbpadding);
+
+        calc(thumbbarheight, thumbpadding + thumbheight + thumbpadding);
+
+        if(skin_settings.thumbs_scrollindicator,
+        copy(layer[skin_thumbs_scrollindicator].y, thumbbarheight);
+        add(thumbbarheight, layer[skin_thumbs_scrollindicator].height);
+        );
+
+        set(layer[skin_thumbs], width=get(thumbbarwidth), height=get(thumbbarheight) );
+
+        calc(layer[skin_thumbs_scrollleft].y, thumbbarheight * 0.5);
+        calc(layer[skin_thumbs_scrollright].y, thumbbarheight * 0.5);
+
+        set(temp_i,0);
+        for(set(i,0), i LT scene.count, inc(i),
+        if(scene[get(i)].ignore_thumb != false,
+        calc(thumbname, 'skin_thumb_' + i);
+        addlayer(get(thumbname));
+
+        set(layer[get(thumbname)],
+        url=get(scene[get(i)].thumburl),
+        keep=true,
+        parent='skin_thumbs',
+        align='lefttop',
+        crop=get(thumbcrop),
+        width=get(thumbwidth),
+        height=get(thumbheight),
+        x=calc(thumbpadding + temp_i*thumbxoffset),
+        y=get(thumbpadding),
+        linkedscene=get(scene[get(i)].name),
+        onclick='copy(layer[skin_thumbborder].parent, name); skin_loadscene(get(linkedscene),get(skin_settings.loadscene_blend));'
+        );
+
+        set(scene[get(i)],
+        thumbx=calc(thumbpadding + i*thumbxoffset + thumbxcenter),
+        thumby=get(thumbpadding)
+        );
+
+        if(skin_settings.tooltips_thumbs,
+        set(layer[get(thumbname)].tooltip, get(scene[get(i)].title) );
+        layer[get(thumbname)].loadstyle(skin_tooltips);
+        );
+        if(skin_settings.thumbs_text,
+        calc(thumbtext, 'skin_thumbtext_' + i);
+        addlayer(get(thumbtext));
+        layer[get(thumbtext)].loadstyle(skin_thumbtext_style);
+        set(layer[get(thumbtext)], keep=true, parent=get(thumbname), html=get(scene[get(i)].title) );
+        );
+
+        calc(temp_i,temp_i+1);
+        );
+        );
+
+        if(scene.count == 1,
+        set(layer[skin_thumbs].align, 'lefttop');
+        );
+        );
+    </action>
+
+</krpano>
